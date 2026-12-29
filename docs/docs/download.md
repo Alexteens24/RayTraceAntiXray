@@ -8,6 +8,7 @@ Place the `.jar` in your server's `plugins/` folder and follow the [Installation
 
 | Minecraft / Paper | Server Java |
 |-------------------|-------------|
+| **26.4.1 / 26.4** | 25 |
 | **26.3** | 25 recommended |
 | **26.2** | 25 recommended |
 | **26.1.2** (26.x) | 25 recommended |

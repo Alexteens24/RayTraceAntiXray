@@ -108,7 +108,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: ["1.21.11", "26.1.2", "26.2", "26.3"]
+        mc: ["1.21.11", "26.1.2", "26.2", "26.3", "26.4", "26.4.1"]
         include:
           - mc: "1.21.11"
             task: run1_21_11
@@ -122,6 +122,12 @@ jobs:
           - mc: "26.3"
             task: run26_3
             run_dir: run26_3
+          - mc: "26.4"
+            task: run26_4
+            run_dir: run26_4
+          - mc: "26.4.1"
+            task: run26_4_1
+            run_dir: run26_4_1
     steps:
       - uses: actions/checkout@v4
 
@@ -142,6 +148,14 @@ jobs:
           ./gradlew shadowJar --no-daemon --stacktrace
           # Without an accepted EULA Paper refuses to boot and no plugin code runs at all,
           # which would make the enable assertion below meaningless.
+          # Exercise NmsBridge and controller installation during WorldInitEvent.
+          mkdir -p "${{ matrix.run_dir }}/config"
+          cat > "${{ matrix.run_dir }}/config/paper-world-defaults.yml" <<'YAML'
+          anticheat:
+            anti-xray:
+              enabled: true
+              engine-mode: 1
+          YAML
           echo "eula=true" > "${{ matrix.run_dir }}/eula.txt"
           set +e
           timeout 300 ./gradlew "${{ matrix.task }}" --no-daemon --stacktrace
@@ -169,7 +183,7 @@ jobs:
             grep -iE "raytraceantixray|could not load|error|exception" "$log" | head -60
             exit 1
           fi
-          if grep -qE "Could not load .*RayTraceAntiXray|Error occurred while enabling RayTraceAntiXray|Failed to enable" "$log"; then
+          if grep -qE "Could not load .*RayTraceAntiXray|Error occurred while enabling RayTraceAntiXray|Failed to enable|Could not pass event WorldInitEvent to RayTraceAntiXray" "$log"; then
             echo "::error::RayTraceAntiXray reported a load/enable failure on ${{ matrix.mc }}"
             grep -iE "raytraceantixray" "$log" | head -60
             exit 1

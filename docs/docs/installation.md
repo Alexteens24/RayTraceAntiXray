@@ -4,11 +4,11 @@
 
 | Requirement | Specification |
 |-------------|---------------|
-| **Minecraft / Paper** | 26.3 (also 26.2 and 26.1.2) |
+| **Minecraft / Paper** | 26.4.1 (also 26.4, 26.3, 26.2 and 26.1.2) |
 | **Server Java** | 21+ (25 recommended for 26.x) |
 | **Server software** | [Paper](https://papermc.io/downloads/paper) or Folia-capable Paper fork |
 | **Paper Anti-Xray** | Enabled with **`engine-mode: 1`** ([documentation](https://docs.papermc.io/paper/anti-xray/)) |
-| **PacketEvents** | Required — [Modrinth](https://modrinth.com/plugin/packetevents) or Spigot/Paper build |
+| **PacketEvents** | Required (use 2.15.1 for Paper 26.4 and 26.4.1) — [Modrinth](https://modrinth.com/plugin/packetevents) or Spigot/Paper build |
 
 ::: warning PacketEvents is required
 RayTraceAntiXray declares `depend: packetevents` in `plugin.yml`. The server will not start the plugin without PacketEvents installed.

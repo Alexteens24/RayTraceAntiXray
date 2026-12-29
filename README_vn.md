@@ -2,7 +2,7 @@
 
 Paper Anti-Xray engine-mode 1 không ẩn được quặng lộ trong hang động. Plugin này ray-trace từ mắt từng người chơi và chỉ ẩn những block thực sự bị phơi.
 
-**Paper 26.3 · 26.2 · 26.1.2 · Folia** — một JAR duy nhất.
+**Paper 26.4.1 · 26.4 · 26.3 · 26.2 · 26.1.2 · Folia** — một JAR duy nhất.
 
 [🇺🇸 English](README.md) · [🇻🇳 Tiếng Việt](README_vn.md)
 
@@ -40,7 +40,7 @@ Cần `raytraceantixray.command.raytraceantixray`; mỗi lệnh con có permissi
 ```bash
 ./gradlew build     # -> build/libs/RayTraceAntiXray-<version>.jar
 ./gradlew test      # unit tests
-./gradlew run26_3   # test server (cũng có run1_21_11 / run26_1_2 / run26_2)
+./gradlew run26_4_1   # test server (cũng có run1_21_11 / run26_1_2 / run26_2 / run26_3 / run26_4)
 ```
 
 Chi tiết kiến trúc multi-NMS: [FORK.md](FORK.md).

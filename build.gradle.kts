@@ -15,7 +15,7 @@ description = "Paper plugin for server-side async multithreaded ray tracing to h
 // PacketEvents is a hard runtime dependency (plugin.yml `depend`). Test servers must install it or Paper
 // refuses to load RayTraceAntiXray, so the run tasks download the matching build from Modrinth.
 // The Modrinth build carries the `+spigot` suffix; the compile dependency below uses the CodeMC version.
-val packetEventsVersion = "2.14.0"
+val packetEventsVersion = "2.15.1"
 val packetEventsModrinthVersion = "$packetEventsVersion+spigot"
 
 java {
@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    paperweight.paperDevBundle("26.3.build.135-beta")
+    paperweight.paperDevBundle("26.4.1.build.94-beta")
     compileOnly("com.github.retrooper:packetevents-spigot:$packetEventsVersion")
     implementation("org.bstats:bstats-bukkit:3.2.1")
     implementation("dev.faststats.metrics:bukkit:0.29.4")
@@ -46,7 +46,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("org.mockito:mockito-junit-jupiter:5.23.0")
-    testImplementation(paperweight.paperDevBundle("26.3.build.135-beta"))
+    testImplementation(paperweight.paperDevBundle("26.4.1.build.94-beta"))
     testImplementation(sourceSets.main.get().output.classesDirs)
 }
 
@@ -148,7 +148,7 @@ tasks.build {
 }
 
 tasks.runServer {
-    minecraftVersion("26.3")
+    minecraftVersion("26.4.1")
     pluginJars.from(tasks.shadowJar.flatMap { it.archiveFile })
     runDirectory = layout.projectDirectory.dir("run")
     downloadPlugins {
@@ -196,6 +196,28 @@ tasks.register<RunServer>("run26_3") {
     minecraftVersion("26.3")
     pluginJars.from(tasks.shadowJar.flatMap { it.archiveFile })
     runDirectory = layout.projectDirectory.dir("run26_3")
+    downloadPlugins {
+        modrinth("packetevents", packetEventsModrinthVersion)
+    }
+}
+
+tasks.register<RunServer>("run26_4") {
+    group = "runpaper"
+    description = "Run a Paper 26.4 test server with the plugin"
+    minecraftVersion("26.4")
+    pluginJars.from(tasks.shadowJar.flatMap { it.archiveFile })
+    runDirectory = layout.projectDirectory.dir("run26_4")
+    downloadPlugins {
+        modrinth("packetevents", packetEventsModrinthVersion)
+    }
+}
+
+tasks.register<RunServer>("run26_4_1") {
+    group = "runpaper"
+    description = "Run a Paper 26.4.1 test server with the plugin"
+    minecraftVersion("26.4.1")
+    pluginJars.from(tasks.shadowJar.flatMap { it.archiveFile })
+    runDirectory = layout.projectDirectory.dir("run26_4_1")
     downloadPlugins {
         modrinth("packetevents", packetEventsModrinthVersion)
     }
