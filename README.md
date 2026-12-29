@@ -2,7 +2,7 @@
 
 Paper Anti-Xray engine-mode 1 can't hide ores exposed in caves. This plugin ray-traces from each player's eyes and only hides blocks that are genuinely in the open.
 
-**Paper 26.3 · 26.2 · 26.1.2 · Folia** — one universal JAR.
+**Paper 26.4.1 · 26.4 · 26.3 · 26.2 · 26.1.2 · Folia** — one universal JAR.
 
 [🇺🇸 English](README.md) · [🇻🇳 Tiếng Việt](README_vn.md)
 
@@ -40,7 +40,7 @@ Requires `raytraceantixray.command.raytraceantixray`; each subcommand has its ow
 ```bash
 ./gradlew build     # -> build/libs/RayTraceAntiXray-<version>.jar
 ./gradlew test      # unit tests
-./gradlew run26_3   # test server (also run1_21_11 / run26_1_2 / run26_2)
+./gradlew run26_4_1   # test server (also run1_21_11 / run26_1_2 / run26_2 / run26_3 / run26_4)
 ```
 
 Multi-NMS architecture details: [FORK.md](FORK.md).

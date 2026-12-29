@@ -12,7 +12,7 @@ Upstream goal: RayTraceAntiXray for Paper Anti-Xray **engine-mode 1** with serve
 |------|-----------|
 | Build system | **Gradle** multi-module (`build.gradle.kts`, Paperweight), not the older multi-module Maven layout |
 | Git layout | Single **`main`** branch; one universal plugin JAR |
-| Paper API | Main code: `paperDevBundle` **26.3**; per-version NMS in `paper_26_3` / `paper_26_2` / `paper_26_1_2` / `paper_1_21_11` |
+| Paper API | Main code: `paperDevBundle` **26.4.1**; per-version NMS in `paper_26_3` / `paper_26_2` / `paper_26_1_2` / `paper_1_21_11` |
 | Java bytecode | **21** (toolchain 25 for Gradle); runs on Java 21+ servers |
 | Runtime JAR | **`MOJANG_PRODUCTION`** — Mojang-mapped plugin JAR for Paper 1.20.5+ |
 | Output JAR | `RayTraceAntiXray-<version>.jar` (no per-target classifier) |
@@ -25,7 +25,7 @@ Shared code lives in `RayTraceAntiXray/src/main/java`. Version-specific NMS bind
 
 | Subproject | Runtime class | Bindings |
 |------------|---------------|----------|
-| **`paper_26_3`** | `nms.paper_26_3.NmsCompat26_3` | `ChunkPos.pack`, `chunkData()`, `ChunkPacketInfo(chunk)`, `onPlayerLeftClickBlock(Level, …)` |
+| **`paper_26_3`** | `nms.paper_26_3.NmsCompat26_3` (26.3, 26.4, 26.4.1) | `ChunkPos.pack`, `chunkData()`, `ChunkPacketInfo(chunk)`, `onPlayerLeftClickBlock(Level, …)` |
 | **`paper_26_2`** | `nms.paper_26_2.NmsCompat26_2` | `ChunkPos.pack`, `chunkPos.x()` / `.z()`, `getChunkData()`, `ChunkPacketInfo(packet, chunk)`, reflected `MinecraftServer.executor` |
 | **`paper_26_1_2`** | `nms.paper_26_1_2.NmsCompat26_1_2` | `ChunkPos.pack`, `chunkPos.x()` / `.z()`, `isDisconnected()`, `getChunkData()`, reflected `ServerPlayerGameMode.level` |
 | **`paper_1_21_11`** | `nms.paper_1_21_11.NmsCompat1_21_11` | `ChunkPos.asLong`, `chunkPos.x` / `.z`, `processedDisconnect`, `getChunkData()` |

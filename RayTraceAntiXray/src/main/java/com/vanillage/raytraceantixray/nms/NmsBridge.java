@@ -71,7 +71,11 @@ public interface NmsBridge {
 
         static {
             final String minecraftVersion = detectedMinecraftVersion();
-            final String underscored = minecraftVersion.replace('.', '_');
+            // These releases share the 26.3 chunk packet and server bindings.
+            final String underscored = switch (minecraftVersion) {
+                case "26.4", "26.4.1" -> "26_3";
+                default -> minecraftVersion.replace('.', '_');
+            };
             final String className = "com.vanillage.raytraceantixray.nms.paper_"
                 + underscored + ".NmsCompat" + underscored;
             try {

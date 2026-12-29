@@ -17,7 +17,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import org.jetbrains.annotations.Nullable;
 
 
-/** Paper 26.3 NMS bindings (loaded at runtime via {@link NmsBridge}). */
+/** Paper 26.3, 26.4 and 26.4.1 NMS bindings (loaded at runtime via {@link NmsBridge}). */
 public final class NmsCompat26_3 implements NmsBridge {
     private static final Field SERVER_EXECUTOR_FIELD = findServerExecutorField();
 
@@ -51,13 +51,13 @@ public final class NmsCompat26_3 implements NmsBridge {
         try {
             return (Executor) SERVER_EXECUTOR_FIELD.get(server);
         } catch (IllegalAccessException e) {
-            throw new IllegalStateException("Cannot read Paper 26.3 MinecraftServer.executor", e);
+            throw new IllegalStateException("Cannot read MinecraftServer.executor", e);
         }
     }
 
     @Override
     public Level gameModeLevel(ServerPlayerGameMode gameMode) {
-        throw new UnsupportedOperationException("Paper 26.3 supplies Level directly to onPlayerLeftClickBlock");
+        throw new UnsupportedOperationException("Paper supplies Level directly to onPlayerLeftClickBlock");
     }
 
     @Override
@@ -74,11 +74,11 @@ public final class NmsCompat26_3 implements NmsBridge {
         try {
             Field field = MinecraftServer.class.getDeclaredField("executor");
             if (!field.trySetAccessible()) {
-                throw new IllegalStateException("Paper 26.3 MinecraftServer.executor is not accessible");
+                throw new IllegalStateException("MinecraftServer.executor is not accessible");
             }
             return field;
         } catch (NoSuchFieldException e) {
-            throw new IllegalStateException("Paper 26.3 MinecraftServer.executor was not found", e);
+            throw new IllegalStateException("MinecraftServer.executor was not found", e);
         }
     }
 }
